@@ -18,6 +18,9 @@ All of it runs on **one ESP32**. The robot used to have two boards (`r1-controll
 - [Configuration and tuning](#configuration-and-tuning)
 - [Bring-up and test modes](#bring-up-and-test-modes)
 - [Safety notes](#safety-notes)
+- [Tests](#tests)
+- [Contributing](#contributing)
+- [License](#license)
 
 ---
 
@@ -33,6 +36,7 @@ Robocon-2027/
     ├── encoder.h        # 4× quadrature encoders on the ESP32 PCNT hardware
     ├── pwm.h            # LEDC wrapper (works on Arduino-ESP32 2.x and 3.x)
     ├── shifter.h        # 3× 74HC595 shift-register chain (24 outputs)
+    ├── steering.h       # hardware-independent nearest-angle calculation
     ├── WIRING.md        # full pin map + rewiring checklist
     ├── r1-wiring.svg    # schematic
     └── r1-wiring.png    # schematic (image)
@@ -178,3 +182,31 @@ Suggested order: **motors → encoders → single targets → step response → 
 - On a 30-pin DevKit (no GPIO0 on the header), tie /OE to GND and set `SR_OE = -1`.
 - Use **one common ground** for the ESP32, ESCs, H-bridges and the valve driver.
 - /OE is held high until the shift register has latched all zeros, so the valves and H-bridges stay off during boot.
+
+## Tests
+
+Run the steering and configuration checks on a computer with a C++11 compiler
+and a POSIX shell (Linux, macOS, or WSL):
+
+```sh
+sh scripts/test-native.sh
+```
+
+The tests cover angle wraparound, multi-turn targets, half-turn ties, encoder
+resolutions, and configuration conflicts. GitHub Actions runs the same checks
+for pushes and pull requests. These tests do not compile the full firmware or
+replace testing on the ESP32 and robot. See [CONTRIBUTING.md](CONTRIBUTING.md)
+for the validation procedure and compiler options.
+
+## Contributing
+
+Bug reports, firmware improvements, tests, and clearer wiring instructions are
+welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for setup and pull-request
+guidance. Use the [issue forms](https://github.com/TariatiinEserguu/Robocon-2027/issues/new/choose)
+to report a problem or propose a change.
+
+## License
+
+Original code and documentation in this repository are available under the
+[MIT license](LICENSE). External dependencies, including Bluepad32 and the
+Arduino-ESP32 core, retain their own licenses and notices.

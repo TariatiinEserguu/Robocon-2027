@@ -25,6 +25,7 @@
 #include "config.h"
 #include "controller.h"
 #include "control.h"
+#include "steering.h"
 
 // ---- Debug / bring-up modes (enable at most one TEST_*) --------------
 // #define TEST_ENCODER       // type "motor count" pairs in Serial Monitor to set steering targets
@@ -36,18 +37,9 @@ Shared::Command cmd;                       // owned by loop(), published every c
 float servoRadians[Cfg::WHEEL_COUNT] = {}; // last commanded steering angle per module
 
 // ---------------------------------------------------------------------
-// angle (rad) -> nearest encoder target from the previous target (shortest turn)
-int nearestTarget(int prevTarget, float radians, int cpr) {
-  int targetCount = (int)roundf(radians / (2.0f * PI) * cpr);
-  int diff = targetCount - prevTarget;
-  diff = ((diff % cpr) + cpr) % cpr;
-  if (diff > cpr / 2) diff -= cpr;
-  return prevTarget + diff;
-}
-
 void syncSteering() {
   for (int i = 0; i < Cfg::WHEEL_COUNT; i++)
-    cmd.steerTarget[i] = nearestTarget(cmd.steerTarget[i], servoRadians[i], Cfg::COUNTS_PER_REV[i]);
+    cmd.steerTarget[i] = Steering::nearestTarget(cmd.steerTarget[i], servoRadians[i], Cfg::COUNTS_PER_REV[i]);
 }
 
 // Controller lost: stop everything that moves, re-centre steering, keep valves as they are.

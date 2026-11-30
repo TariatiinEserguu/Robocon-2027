@@ -1,0 +1,35 @@
+name: Bug report
+description: Report a firmware, build, or wiring-documentation problem.
+body:
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Commit, ESP32 module, Bluepad32 board-package version, gamepad model, and relevant hardware.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the selected test mode and any configuration or wiring changes.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Build or serial output
+      description: Paste relevant text after removing private information.
+      render: text
