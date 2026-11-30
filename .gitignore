@@ -1,0 +1,13 @@
+# Arduino and local build output
+build/
+.pio/
+*.elf
+*.bin
+*.hex
+*.map
+
+# Local editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+*~

@@ -1,0 +1,22 @@
+name: Feature request
+description: Propose a firmware, documentation, or testing improvement.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+      description: Describe the use case and who it helps.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Include any GPIO, wiring, timing, or actuator behavior changes.
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: How could this be tested?
+      description: Describe native checks, build checks, or physical hardware needed.
